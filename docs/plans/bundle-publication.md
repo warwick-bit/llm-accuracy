@@ -686,3 +686,29 @@ current tree, and package files remain unchanged from the tested source.
 Require the full final-head CI and publication gate before merge. Other live
 hosts and Desktop/Cowork UI remain untested;
 installation delivery is not a model-adherence or factual-accuracy guarantee.
+
+### Question text and hand-back checks — 18 December 2026
+
+Desired outcome: stop agents writing question and option text they have not
+checked, and handing back checks they could run themselves, then qualify and
+merge as 0.8.6-personal.5.30 (PR #96). Smallest useful deliverable: short
+additions to the per-prompt Clarify reminder, the Clarify skill and Verify
+steps 2 and 4, with reminder-delivery assertions. No PreToolUse hook on the
+question tool, no checker changes and no new integrations.
+
+Essential checks: wiring tests for the new reminder text within the 700-character
+budget; the native Windows full suite; compatibility rebind; one independent
+delivery review; fresh native live bundle and installation/archive smokes on the
+bumped commit, recorded through the existing recorder; final-head CI and the
+publication gate before merge.
+
+Delivery checks: the full suite on the hand-back commit gave 1,446 passed and
+32 skipped. The independent Codex review returned PASS with no findings. After the
+bump, 175 wiring and distribution cases passed and compatibility passed. Both
+live smokes passed on `62642fb` with Claude Code 2.1.352: 65 tracked files and
+0 byte mismatches. The bundle pass was sealed into the Windows-with-Git-Bash row.
+A first attempt failed at plugin configuration because `PATH` resolved an older
+Claude Code (2.1.281) without `plugin configure`; that was a host fault, not a
+package defect. Reminder delivery does not show model adherence; no live
+behavioural evaluation was run. Other live hosts and Desktop/Cowork UI remain
+untested.

@@ -65,6 +65,14 @@ limits and avoid duplicating its built-in Other option. Only fall back to a
 short chat question when no suitable tool is available or permitted, or the
 available tools failed. Do not repeat a tool question in chat.
 
+Check the question text before calling the tool, as you would an answer. The
+question body and every option are claims. Describe a file, code path, setting or
+current state only from what you read in this session; a note, handoff or earlier
+summary is a dated claim, so recheck it or say how old it is. Check earlier
+rulings in the conversation and any task brief, and ask only what is still open.
+When a simpler choice is genuinely available, such as reusing what exists, a
+smaller version or no change, include it. Say what each option would actually do.
+
 Ask the smallest set of questions needed to remove the material ambiguity.
 Follow the user's configured language, tone, accessibility and question-format
 preferences, within the host tool's constraints. Otherwise use plain English:

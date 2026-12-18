@@ -24,7 +24,8 @@ delivery. Loading this skill early does not perform that final check.
    all prose. Resolve helper
    paths against this skill directory. Execute the applicable command below when
    needed; reading this skill is not execution. Retain a required check that could
-   not run as a gap.
+   not run as a gap. Run a check that available, authorized tools can do; hand it
+   to the user only when it needs their access, decision or approval, and say why.
 3. **Give the requested answer.** Include enough working to check it and only
    material limits. Stop when the question is answered. Do not add unrequested
    what-if calculations, speculative explanations, source-correction scenarios or
@@ -39,7 +40,8 @@ delivery. Loading this skill early does not perform that final check.
    not indicate something is supported when the data gives no sign of it or
    explains the observation another way. Recheck each stated figure against the
    source.
-   Correct the answer and file before sending.
+   Correct the answer and file before sending. Reread question and option
+   text the same way before calling a question tool.
 
 Before sending, read the actual answer or final saved bytes. Check every material
 claim, including explanations, examples, counts, recommendations and claims about

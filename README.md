@@ -24,6 +24,8 @@ covers mixed-precision Verify checks and their coverage limits; the
 [0.8.6-personal.5.27 release notes](docs/release-0.8.6-personal.5.27.md) cover the earlier background-delivery fix.
 The [0.8.6-personal.5.29 qualification](docs/release-0.8.6-personal.5.29.md)
 covers verification of the actual draft and reuse of matching executed arithmetic.
+The [0.8.6-personal.5.30 qualification](docs/release-0.8.6-personal.5.30.md)
+covers checking question and option text, and running checks instead of handing them back.
 
 ## Acknowledgements
 
