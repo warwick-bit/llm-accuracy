@@ -4,8 +4,8 @@
   "python_minimum": "3.9",
   "packages": {
     "llm-accuracy": {
-      "version": "0.8.6-personal.5.29",
-      "sha256": "346434be38abf2e2f4090eeaab1b4d1c80b077daeb11b2b4f13aba92dc7f5e77"
+      "version": "0.8.6-personal.5.30",
+      "sha256": "bc3c5f8c5357cf3deb6445f23ccad29c29966aed29d9f86b6fcc84244d27ffe8"
     },
     "deterministic-data": {
       "version": "0.1.2",
