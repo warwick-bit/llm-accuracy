@@ -5,7 +5,7 @@
   "packages": {
     "llm-accuracy": {
       "version": "0.8.6-personal.5.29",
-      "sha256": "693e48d732ddc8f2ad8622cf5c5bb487a8ac1256179afa7e6b63ffb1c41df7ef"
+      "sha256": "346434be38abf2e2f4090eeaab1b4d1c80b077daeb11b2b4f13aba92dc7f5e77"
     },
     "deterministic-data": {
       "version": "0.1.2",
