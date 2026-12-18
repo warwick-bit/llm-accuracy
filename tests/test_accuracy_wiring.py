@@ -287,10 +287,14 @@ def test_default_session_mode_delivers_bounded_clarification_without_keyword_gat
     assert "llm-accuracy:clarify" in context
     assert "interactive multiple-choice" in context
     assert "settled definitions" in context
+    # Question and option text is where most logged question failures sat.
+    assert "Check question text like an answer" in context
+    assert "earlier rulings" in context
+    assert "simplest option" in context
     assert prompt not in context
     assert GENERAL_ONLY not in context  # the full evidence reminder stays at session start
     assert "Checked / Gap / Next" not in context
-    assert len(context.partition("VERIFICATION CHECK (required):")[0].rstrip()) <= 600
+    assert len(context.partition("VERIFICATION CHECK (required):")[0].rstrip()) <= 700
     assert len(context) <= 3500
 
 

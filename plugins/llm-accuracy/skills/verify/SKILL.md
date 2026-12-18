@@ -39,7 +39,8 @@ delivery. Loading this skill early does not perform that final check.
    not indicate something is supported when the data gives no sign of it or
    explains the observation another way. Recheck each stated figure against the
    source.
-   Correct the answer and file before sending.
+   Correct the answer and file before sending. Reread question and option
+   text the same way before calling a question tool.
 
 Before sending, read the actual answer or final saved bytes. Check every material
 claim, including explanations, examples, counts, recommendations and claims about

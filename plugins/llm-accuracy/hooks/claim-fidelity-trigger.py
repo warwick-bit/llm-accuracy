@@ -128,7 +128,9 @@ CLARIFY_CONTRACT = (
     "question tool; prose options or showing both results do not resolve the choice. "
     "Reuse settled definitions. If the user requested alternatives or authorized "
     "assumptions, follow that request. Otherwise wait for the answer before dependent "
-    "conclusions. Proceed directly when nothing material is unresolved."
+    "conclusions. Proceed directly when nothing material is unresolved. "
+    "Check question text like an answer: read files, code or state before describing "
+    "them, check earlier rulings, and include the simplest option."
 )
 
 CONTRACT = (
