@@ -288,9 +288,11 @@ def test_default_session_mode_delivers_bounded_clarification_without_keyword_gat
     assert "interactive multiple-choice" in context
     assert "settled definitions" in context
     # Question and option text is where most logged question failures sat.
-    assert "Check question text like an answer" in context
+    assert "Check questions like answers" in context
     assert "earlier rulings" in context
     assert "simplest option" in context
+    # Handing back a check the agent could run was the second-largest logged row.
+    assert "instead of handing them back" in context
     assert prompt not in context
     assert GENERAL_ONLY not in context  # the full evidence reminder stays at session start
     assert "Checked / Gap / Next" not in context

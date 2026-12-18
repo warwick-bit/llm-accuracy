@@ -24,7 +24,8 @@ delivery. Loading this skill early does not perform that final check.
    all prose. Resolve helper
    paths against this skill directory. Execute the applicable command below when
    needed; reading this skill is not execution. Retain a required check that could
-   not run as a gap.
+   not run as a gap. Run a check that available, authorized tools can do; hand it
+   to the user only when it needs their access, decision or approval, and say why.
 3. **Give the requested answer.** Include enough working to check it and only
    material limits. Stop when the question is answered. Do not add unrequested
    what-if calculations, speculative explanations, source-correction scenarios or

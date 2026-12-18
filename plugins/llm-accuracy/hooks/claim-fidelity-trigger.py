@@ -129,8 +129,9 @@ CLARIFY_CONTRACT = (
     "Reuse settled definitions. If the user requested alternatives or authorized "
     "assumptions, follow that request. Otherwise wait for the answer before dependent "
     "conclusions. Proceed directly when nothing material is unresolved. "
-    "Check question text like an answer: read files, code or state before describing "
-    "them, check earlier rulings, and include the simplest option."
+    "Check questions like answers: read what you describe, check earlier "
+    "rulings, include the simplest option and run checks yourself instead of "
+    "handing them back."
 )
 
 CONTRACT = (
