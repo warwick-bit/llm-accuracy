@@ -207,5 +207,8 @@ def test_huge_integer_catalogue_fails_without_traceback(tmp_path):
     assert process.stderr == ""
     output = json.loads(process.stdout)
     assert output["status"] == "fail"
-    assert output["errors"] == ["catalogue_unreadable"]
+    if hasattr(sys, "get_int_max_str_digits"):
+        assert output["errors"] == ["catalogue_unreadable"]
+    else:  # Python builds before the 4,300-digit limit parse the number
+        assert "catalogue_unreadable" not in output["errors"]
     assert "9" * 50 not in process.stdout
