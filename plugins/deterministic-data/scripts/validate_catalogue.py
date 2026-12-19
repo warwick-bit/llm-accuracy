@@ -113,7 +113,7 @@ def main() -> int:
     try:
         payload = json.loads(args.catalogue.read_text(encoding="utf-8"))
         errors = validate_catalogue(payload)
-    except (OSError, UnicodeError, json.JSONDecodeError, RecursionError):
+    except (OSError, ValueError, RecursionError):  # ValueError covers JSONDecodeError, UnicodeDecodeError and oversized integers
         errors = ["catalogue_unreadable"]
     result = {
         "authority": "structural_only",
