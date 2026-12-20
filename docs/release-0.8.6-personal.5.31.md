@@ -1,7 +1,9 @@
 # LLM Accuracy 0.8.6-personal.5.31
 
-Prepared on `feat/context-relay-reread-exemption-20261220` (personal line;
-branch not merged and no smoke receipts yet — see limits).
+Prepared for the reread exemption in
+[PR #98](https://github.com/warwick-bit/llm-accuracy/pull/98)
+(`feat/context-relay-reread-exemption-20261220`, personal line; branch not
+merged yet).
 
 ## Changes
 
@@ -49,17 +51,32 @@ previously received, and a user-typed prompt that literally starts with
   uv (225 passed, 1 skipped). `py_compile` passes for all 15 hook modules
   and both marketplace manifests parse.
 - The compatibility candidate was rebound to the new package hash at
-  e4408e9 (sha256 0f997c9a...) with every installation target reset to
+  f7bd45c (sha256 0f997c9a...) with every installation target reset to
   untested; no historical pass was copied onto changed source.
 - Independent native Codex personal-delivery review of the branch diff:
   PASS with no findings; the reviewer noted it assessed the supplied diff
   and reported validation results without re-executing them.
 
-Not run for this personal-line candidate: the clean installation/archive
-smoke and native live-bundle receipts that repository rules require before
-a merge; all support rows remain untested accordingly, and publication
-validation runs in the release-gates aggregate at merge time. Passes show
-tests on this host, not model behaviour against the changed wording. This
-local-path Windows qualification does not certify hosted downloads,
-Windows without Git Bash, other live hosts, or the owner's active
-sessions. Historical receipts do not certify this source.
+The branch was synced with main at db5d0e2 (deterministic-data 0.1.3);
+that merge conflicted with the previously sealed Windows Git Bash pass
+row, so per repository rules the row was reset to untested and
+re-qualified with fresh receipts instead of keeping the historical pass.
+
+The [native Windows live bundle receipt](validation/claude-bundle-smoke-0.8.6-personal.5.31.json)
+passed against the 0.8.6-personal.5.30 baseline. The
+[installation/archive receipt](validation/claude-code-smoke-0.8.6-personal.5.31.json)
+also passed: 65 tracked files, 0 installed-byte mismatches. Footer layout is
+observed, not gated. Both receipts are bound to tested source
+db5d0e2150ab06f5fcd48592d5f1c08e121e0c86, Claude Code 2.1.353 and native
+Python 3.13.1. The recorder then sealed the bundle pass into the
+Windows-with-Git-Bash live row. Final-head CI, all four native installation
+targets and publication validation must pass before merge.
+
+The `claude` on `PATH` here is the cc-local executable (2.1.281); both
+smokes ran with the Personal runtime's plain Claude Code 2.1.353 binary
+through `--claude`. Passes show tests and bounded delivery sessions on
+this host, not model behaviour against the changed wording: no live
+behavioural evaluation of the exemption was run beyond the wiring
+sessions. This local-path Windows qualification does not certify hosted
+downloads, Windows without Git Bash, other live hosts, or the owner's
+active sessions. Historical receipts do not certify this source.
