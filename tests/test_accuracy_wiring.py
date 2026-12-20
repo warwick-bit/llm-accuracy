@@ -940,6 +940,59 @@ def test_background_delivery_clears_an_interrupted_marker(tmp_path: Path, prefix
     assert stop(controls).stdout == ""
 
 
+# Machine-composed continuation prompts from a local relay plugin carry a fixed
+# header; they report task state, not material the user supplied.
+RELAY_HEADER = (
+    '[context-relay] Continue "reread exemption": relay 1 of chain 202612200840-eb7477cd.'
+)
+RELAY_BODY = (
+    "The previous context was cleared on purpose; you are continuing the same "
+    "autonomous task from the handoff. The suite reported 1,446 passed and 32 "
+    "skipped, the targeted red run gave 4 failing cases, and 3 watch items stayed "
+    "open. Reviewed files: " + "claim-fidelity-trigger.py, test_accuracy_wiring.py, " * 6
+)
+
+
+def test_relay_continuation_does_not_mark_a_reread(tmp_path: Path) -> None:
+    controls = reread_controls(tmp_path)
+    relay = RELAY_HEADER + " " + RELAY_BODY
+    assert len(relay) >= 300
+    assert submit(relay, controls).returncode == 0
+    assert markers(controls) == []
+    result = stop(controls)
+    assert result.returncode == 0 and result.stdout == result.stderr == ""
+
+
+def test_relay_body_without_the_header_still_marks(tmp_path: Path) -> None:
+    controls = reread_controls(tmp_path)
+    assert len(RELAY_BODY) >= 300
+    assert submit(RELAY_BODY, controls).returncode == 0
+    assert markers(controls) == [f"llm-accuracy-reread-{SESSION}"]
+    first = stop(controls)
+    assert first.returncode == 0 and first.stderr == ""
+    output = json.loads(first.stdout)
+    assert output["decision"] == "block"
+    assert output["reason"].startswith("FINAL SOURCE REREAD (once)")
+    assert markers(controls) == []
+
+
+def test_typed_prompt_quoting_a_relay_header_still_marks(tmp_path: Path) -> None:
+    controls = reread_controls(tmp_path)
+    typed = "The message opened: " + RELAY_HEADER + " " + RELAY_BODY
+    assert len(typed) >= 300
+    assert submit(typed, controls).returncode == 0
+    assert markers(controls) == [f"llm-accuracy-reread-{SESSION}"]
+
+
+def test_relay_continuation_clears_an_interrupted_marker(tmp_path: Path) -> None:
+    controls = reread_controls(tmp_path)
+    submit(DATA_PROMPTS[0], controls)
+    assert markers(controls) == [f"llm-accuracy-reread-{SESSION}"]
+    assert submit(RELAY_HEADER + " " + RELAY_BODY, controls).returncode == 0
+    assert markers(controls) == []
+    assert stop(controls).stdout == ""
+
+
 @pytest.mark.parametrize(
     "opening",
     ["Why did <task-notification> fire? ", "<task-notification-log> "],

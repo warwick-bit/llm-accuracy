@@ -4,8 +4,8 @@
   "python_minimum": "3.9",
   "packages": {
     "llm-accuracy": {
-      "version": "0.8.6-personal.5.30",
-      "sha256": "bc3c5f8c5357cf3deb6445f23ccad29c29966aed29d9f86b6fcc84244d27ffe8"
+      "version": "0.8.6-personal.5.31",
+      "sha256": "0f997c9a8183ecc6799b66e5731adf9a9696d46371a3d5e858c447a22e098472"
     },
     "deterministic-data": {
       "version": "0.1.3",
@@ -43,8 +43,8 @@
       "python_version": "3.13.1",
       "packages": {
         "llm-accuracy": {
-          "version": "0.8.6-personal.5.30",
-          "sha256": "bc3c5f8c5357cf3deb6445f23ccad29c29966aed29d9f86b6fcc84244d27ffe8"
+          "version": "0.8.6-personal.5.31",
+          "sha256": "0f997c9a8183ecc6799b66e5731adf9a9696d46371a3d5e858c447a22e098472"
         },
         "deterministic-data": {
           "version": "0.1.3",
@@ -71,8 +71,8 @@
         "invalid_python_advisory_then_recovery": true,
         "git_bash_present": true
       },
-      "source_commit": "9a55785f3905dbf32430ca00df2e2b2cea2f368c",
-      "row_sha256": "357cf61f6a5cdc927b830c3dec84062e6a86a28529abff47ca81403a85a07b33"
+      "source_commit": "db5d0e2150ab06f5fcd48592d5f1c08e121e0c86",
+      "row_sha256": "51444f0f8c812f5775fa29edc518b55e3304d6c697b5ff840d25027fbd298197"
     },
     "code-macos": {
       "outcome": "untested"
