@@ -193,3 +193,22 @@ def test_deep_catalogue_json_fails_without_echo(tmp_path):
     # reject the depth or parse the outer list, which is still an invalid catalogue.
     assert output["errors"] in (["catalogue_unreadable"], ["catalogue_not_object"])
     assert "SYNTHETIC-NO-ECHO" not in process.stdout
+
+
+def test_huge_integer_catalogue_fails_without_traceback(tmp_path):
+    # Python rejects integers over 4,300 digits with a plain ValueError, not JSONDecodeError.
+    path = tmp_path / "catalogue.json"
+    path.write_text('{"schema_version":' + "9" * 5_000 + "}", encoding="utf-8")
+    process = subprocess.run(
+        [sys.executable, str(VALIDATOR), str(path)],
+        text=True, capture_output=True, check=False,
+    )
+    assert process.returncode == 1
+    assert process.stderr == ""
+    output = json.loads(process.stdout)
+    assert output["status"] == "fail"
+    if hasattr(sys, "get_int_max_str_digits"):
+        assert output["errors"] == ["catalogue_unreadable"]
+    else:  # Python builds before the 4,300-digit limit parse the number
+        assert "catalogue_unreadable" not in output["errors"]
+    assert "9" * 50 not in process.stdout
