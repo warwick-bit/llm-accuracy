@@ -31,6 +31,10 @@ BACKGROUND_DELIVERY_RE = re.compile(
     r"\A\s*(?:Another Claude session sent a message:\s*)?"
     r"<(?:task-notification|agent-message)(?=[\s>])"
 )
+# A local relay plugin restarts cleared sessions with machine-composed prompts
+# that carry a fixed namespace header; they report task state, not material the
+# user supplied. The header names that plugin, so this stays on the personal line.
+RELAY_HEADER_RE = re.compile(r"\A\s*\[context-relay\]")
 TRIGGER_RE = re.compile(
     r"\b(?:does\s+(?:this|that)\s+prove|can\s+we\s+conclude|"
     r"claim\s+fidelity|"
@@ -280,6 +284,7 @@ def mark_for_reread(payload: dict, prompt: str) -> None:
     if (
         BYPASS_RE.search(prompt)
         or BACKGROUND_DELIVERY_RE.match(prompt)
+        or RELAY_HEADER_RE.match(prompt)
         or not (has_data_cues(prompt) or len(prompt) >= MIN_SOURCE_CHARS)
     ):
         # An interrupted earlier turn must not make this turn reread.
