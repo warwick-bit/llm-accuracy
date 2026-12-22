@@ -36,7 +36,43 @@
       "outcome": "untested"
     },
     "code-windows-git-bash": {
-      "outcome": "untested"
+      "outcome": "pass",
+      "platform": "Windows",
+      "host_kind": "code",
+      "host_version": "2.1.355",
+      "python_version": "3.13.1",
+      "packages": {
+        "llm-accuracy": {
+          "version": "0.8.6-personal.5.32",
+          "sha256": "947aedc52ccb4aa853e15391beb3831c5d91188d2202a86a9571b72c15587b9a"
+        },
+        "deterministic-data": {
+          "version": "0.1.3",
+          "sha256": "73732b0d08fb5e6487fab103a036daaf2aa7f3d319c456406e8464f454328580"
+        },
+        "session-ledger": {
+          "version": "0.3.1",
+          "sha256": "78086777ea2f85d844fe7243369108f4c9d1e2e6c4a537e01f53d1e9d3093d3d"
+        },
+        "evidence-memory": {
+          "version": "0.5.1",
+          "sha256": "43cd1b2d2565594be6ba2510782d0773f5faf507766a16d490f8976ab83c3e85"
+        }
+      },
+      "checks": {
+        "clean_install": true,
+        "configured_python": true,
+        "automatic_python_upgrade": true,
+        "automatic_python_fresh": true,
+        "unconfigured_prompt_delivery": true,
+        "prompt_delivery": true,
+        "upgrade": true,
+        "uninstall": true,
+        "invalid_python_advisory_then_recovery": true,
+        "git_bash_present": true
+      },
+      "source_commit": "95d1b1d9ebeafcb2e1d7d477eaec3698759afad5",
+      "row_sha256": "9d3feb064f556376ebbb5820d9a954f516f040651705964e64bb6fa835623a01"
     },
     "code-macos": {
       "outcome": "untested"
