@@ -963,6 +963,12 @@ def test_relay_continuation_does_not_mark_a_reread(tmp_path: Path) -> None:
     assert result.returncode == 0 and result.stdout == result.stderr == ""
 
 
+def test_relay_continuation_gets_no_prompt_checks(tmp_path: Path) -> None:
+    result = submit(RELAY_HEADER + " " + RELAY_BODY, reread_controls(tmp_path))
+    assert result.returncode == 0
+    assert result.stdout == result.stderr == ""
+
+
 def test_relay_body_without_the_header_still_marks(tmp_path: Path) -> None:
     controls = reread_controls(tmp_path)
     assert len(RELAY_BODY) >= 300

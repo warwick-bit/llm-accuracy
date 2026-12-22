@@ -229,6 +229,10 @@ def context_for_prompt(prompt: str, mode: str) -> str:
     """Choose bounded guidance without treating prompt text as configuration."""
     if not prompt.strip() or BYPASS_RE.search(prompt):
         return ""
+    # Session mode only: a relay resume follows SessionStart, which already
+    # carries the general contract.
+    if mode == "session" and RELAY_HEADER_RE.match(prompt):
+        return ""
     targeted = should_fire(prompt)
     base = _mode_context(prompt, mode, targeted)
     checks = task_checks(prompt, targeted)
